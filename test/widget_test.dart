@@ -1,30 +1,63 @@
-// This is a basic Flutter widget test.
-//
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
-
 import 'package:flutter/material.dart';
-import 'package:flutter_test/flutter_test.dart';
-
-import 'package:uniqlo/main.dart';
 
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
-    await tester.pumpWidget(const MyApp());
+  runApp(const UniqloApp());
+}
 
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
+class UniqloApp extends StatelessWidget {
+  const UniqloApp({super.key});
 
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
-    await tester.pump();
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      title: 'Uniqlo',
+      home: const UniqloHomePage(),
+    );
+  }
+}
 
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
-  });
+class UniqloHomePage extends StatelessWidget {
+  const UniqloHomePage({super.key});
+
+  final List<Map<String, String>> products = const [
+    {
+      'name': 'Uniqlo T-Shirt',
+      'price': '฿390',
+      'image': 'https://placehold.co/100x100'
+    },
+    {
+      'name': 'Uniqlo Jacket',
+      'price': '฿1,490',
+      'image': 'https://placehold.co/100x100'
+    },
+    {
+      'name': 'Uniqlo Jeans',
+      'price': '฿1,290',
+      'image': 'https://placehold.co/100x100'
+    },
+  ];
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text('Uniqlo'),
+        backgroundColor: Colors.red,
+      ),
+      body: ListView.builder(
+        itemCount: products.length,
+        itemBuilder: (context, index) {
+          return Card(
+            margin: const EdgeInsets.all(8),
+            child: ListTile(
+              leading: Image.network(products[index]['image']!),
+              title: Text(products[index]['name']!),
+              subtitle: Text(products[index]['price']!),
+            ),
+          );
+        },
+      ),
+    );
+  }
 }
