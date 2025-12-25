@@ -11,10 +11,7 @@ class UniqloApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'Uniqlo',
-      home: ProductListPage(),
-    );
+    return MaterialApp(title: 'Uniqlo', home: ProductListPage());
   }
 }
 
@@ -32,6 +29,7 @@ final List<Product> products = [
     description: 'Lightweight and warm',
   ),
 ];
+
 class ProductListPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
@@ -43,11 +41,7 @@ class ProductListPage extends StatelessWidget {
           final product = products[index];
 
           return ListTile(
-            leading: Image.asset(
-              product.image,
-              width: 60,
-              fit: BoxFit.cover,
-            ),
+            leading: Image.asset(product.image, width: 60, fit: BoxFit.cover),
             title: Text(product.name),
             subtitle: Text('${product.price} THB'),
             onTap: () {
